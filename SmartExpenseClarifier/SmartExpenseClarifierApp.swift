@@ -9,9 +9,14 @@ import SwiftUI
 
 @main
 struct SmartExpenseClarifierApp: App {
+    private let storageService = StorageService()
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .preferredColorScheme(.light)
+                .environment(\.managedObjectContext, storageService.context)
         }
     }
 }
+
